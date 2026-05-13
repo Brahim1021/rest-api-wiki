@@ -12,6 +12,9 @@ type Record struct {
 // Данные живут только пока запущено приложение.
 var records []Record
 
+
+
+
 // SaveRecords сохраняет переданный срез записей в память.
 // На этом этапе мы не используем файловую систему или настоящую БД.
 func SaveRecords(newRecords []Record) error {

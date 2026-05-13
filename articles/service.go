@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strconv"
 
+	//"github.com/intocode/rest-api-wiki/articles"
 	"github.com/intocode/rest-api-wiki/database"
 )
 
@@ -72,20 +73,36 @@ func GetByID(id string) (*Article, error) {
 	return nil, errors.New("статья не найдена")
 }
 
-func Update(id, title, description string) (*Article, error) {
+func Update(id string, title *string, description *string) (*Article, error) {
+
 	records, err := database.LoadRecords()
 	if err != nil {
 		return nil, fmt.Errorf("ошибка при загрузке статей: %w", err)
 	}
-
+	var article Article
 	found := false
 	for i, record := range records {
 		if record.ID == id {
-			records[i].Title = title
-			records[i].Description = description
+			if title != nil {
+				records[i].Title = *title
+			
+			}
+			if description != nil{
+				records[i].Description = *description
+				
+			}
+			article.Title = records[i].Title
+			article.Description = records[i].Description
+			
+			article.ID = id
+			
 			found = true
 			break
 		}
+		//article.ID = id
+
+		//article.Title = *
+
 	}
 
 	if !found {
@@ -96,11 +113,7 @@ func Update(id, title, description string) (*Article, error) {
 		return nil, fmt.Errorf("ошибка при сохранении статей: %w", err)
 	}
 
-	return &Article{
-		ID:          id,
-		Title:       title,
-		Description: description,
-	}, nil
+	return &article, nil
 }
 
 func Delete(id string) error {
