@@ -22,11 +22,11 @@ func SaveRecords(newRecords []Record) error {
 	records = make([]Record, len(newRecords))
 	copy(records, newRecords)
 	return nil
-}
+}// RECORDS = NEWRECORDS
 
 // LoadRecords возвращает копию текущего списка записей из памяти.
 func LoadRecords() ([]Record, error) {
 	result := make([]Record, len(records))
 	copy(result, records)
 	return result, nil
-}
+}// RESULT = RECORDS

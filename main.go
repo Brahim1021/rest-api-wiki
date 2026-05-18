@@ -55,7 +55,7 @@ func CreateArticle(ctx *gin.Context) {
 	var req articles.Article
 	// тут должна быть переменная, которая будет содержать тело запроса
 	// подсказка: посмотри в сторону ctx.ShouldBindJSON(&req)
-	ctx.ShouldBind(&req)
+	ctx.ShouldBindJSON(&req)
 
 	article, err := articles.Add(req.Title, req.Description)
 	if err != nil{
